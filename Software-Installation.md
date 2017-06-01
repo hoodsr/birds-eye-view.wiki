@@ -4,7 +4,7 @@ The Bird's Eye View code depends upon a functioning Kobuki TurtleBot 2 with a Ho
 A complete guide to installing and using ROS, the robot operating system, can be found in the ROS wiki [here](http://wiki.ros.org/ROS/Installation). This project uses ROS Indigo on an Ubuntu 14.04 machine.
 
 ## Kobuki TurtleBot 2
-The software needed for the TurtleBot 2 and its installation is described in detail in the platform documentation by Adem Coskun. Instructions are also available in the ROS wiki [here](http://wiki.ros.org/Robots/TurtleBot). These instructions assume a Microsoft Kinect is used as a sensor; however, the TurtleBot used for this project instead uses a Hokuyo 20m laser scanner.
+Instructions for installing the TurtleBot's required packages are also available in the ROS wiki [here](http://wiki.ros.org/Robots/TurtleBot). These instructions assume a Microsoft Kinect is used as a sensor; however, the TurtleBot used for this project instead uses a Hokuyo 20m laser scanner.
 
 This laser scanner requires the ROS package `urg_node` to be installed. This can be done by running the command
 

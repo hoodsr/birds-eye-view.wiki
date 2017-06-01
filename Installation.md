@@ -1,0 +1,95 @@
+# Software Installation
+The Bird's Eye View code depends upon a functioning Kobuki TurtleBot 2 with a Hokuyo laser scanner, a Parrot Bebop 2, a portable router, and a Logitech joystick controller. A functioning ROS installation is also needed. The software needed in order for all these parts to work together is specified below, along with installation instructions.
+
+## ROS
+A complete guide to installing and using ROS, the robot operating system, can be found in the ROS wiki [here](http://wiki.ros.org/ROS/Installation). This project uses ROS Indigo on an Ubuntu 14.04 machine.
+
+## Kobuki TurtleBot 2
+The software needed for the TurtleBot 2 and its installation is described in detail in the platform documentation by Adem Coskun. Instructions are also available in the ROS wiki [here](http://wiki.ros.org/Robots/TurtleBot). These instructions assume a Microsoft Kinect is used as a sensor; however, the TurtleBot used for this project instead uses a Hokuyo 20m laser scanner.
+
+This laser scanner requires the ROS package `urg_node` to be installed. This can be done by running the command
+
+    $ sudo apt-get install ros-indigo-urg-node
+
+on an Ubuntu machine. Before running this node, ROS must be granted access to the laser scanner. To do this, run
+
+    $ sudo chmod a+rw /dev/ttyACM0
+
+
+This package is used instead of `hokyo_node` because this model laser scanner connects using an Ethernet port, which is not supported by `hokuyo_node`. If using a Hokuyo laser that connects via USB, run 
+
+    $ sudo apt-get install ros-indigo-hokuyo-node
+
+## Parrot Bebop 2
+The Bebop requires multiple packages in order to navigate, to map its surroundings and track the position of the robot, to track a fiducial tag, and to switch between the front and bottom cameras. The packages required in order for the robot to perform all tasks necessary for this project are: `bebop_autonomy`; `orb_slam`; `ar_track_alvar`; `usb_cam`; and the `bebop_tag_following` package, which will later be available on the official Bird's Eye View GitHub. These packages depend upon OpenCV, which comes preinstalled with Ubuntu 14.04. However, it should be noted that OpenCV 3.0 will give compilation errors; instead, version 2.4.10 should be used. To check which version you have, run
+
+    $ dpkg -l | grep libopencv
+
+Installation instructions for OpenCV 2.4.10 can be found [here](http://docs.opencv.org/2.4/doc/tutorials/introduction/linux_install/linux_install.html).
+
+## Bebop Autonomy
+The`bebop_autonomy` package should be installed first, as the packages described below depend upon it. `bebop_autonomy` is an open-source ROS driver for the Parrot Bebop quad-copter (both 1 and 2). 
+It can be installed by first running 
+
+    $ sudo apt-get install build-essential python-rosdep python-catkin-tools
+
+to insure these necessary packages are installed. Next, in the catkin workspace directory,
+
+    $ git clone https://github.com/AutonomyLab/bebop_autonomy.git src/bebop_autonomy
+    # Update rosdep database and install dependencies (including 
+    # parrot_arsdk)
+    $ rosdep update
+    $ rosdep install --from-paths src -i
+    # Build the workspace
+    $ catkin build -DCMAKE_BUILD_TYPE=RelWithDebInfo
+
+should be run to install `bebop_autonomy` and to insure that all dependencies are installed. Documentation for the Bebop is available [here](http://bebop-autonomy.readthedocs.io/en/latest/installation.html).
+
+# ORB-SLAM 2
+The ORB-SLAM 2 package is made up of three different threads: tracking, local mapping, and loop closure. The package is available on GitHub. To begin, first make sure to install OpenCV, Eigen 3, and Pangolin, as ORB-SLAM depends on these packages.
+
+After installing the above, ORB-SLAM 2 can be installed by running the following commands
+
+    $ git clone https://github.com/raulmur/ORB_SLAM2.git ORB_SLAM2
+    $ cd ORB_SLAM2
+    $ chmod +x build.sh
+    $ ./build.sh
+
+in order to install this package. Then run 
+
+    $ export ROS_PACKAGE_PATH=${ROS_PACKAGE_PATH}:PATH/ORB_SLAM2/Examples/ROS
+    $ chmod +x build_ros.sh
+    $ ./build_ros.sh
+
+to add ORB-SLAM to the ROS_PACKAGE_PATH environment variable and build the package. Further documentation is available [here](https://github.com/raulmur/ORB_SLAM2). Sample data sets are available [here](http://vision.in.tum.de/data/datasets/rgbd-dataset/download).
+
+Before using ORB-SLAM, a settings .yaml file must be created. This file contains camera parameters and ORB-SLAM parameters. An example .yaml file is provided in the ORB-SLAM source.
+ 
+## AR Track Alvar
+The `ar_track_alvar` package is an open source AR tag tracking library. This package is capable of generating AR tags, as well as identifying and tracking the pose of individual AR tags. To install this package, run
+
+    $ sudo apt-get install ros-indigo-ar-track-alvar
+
+Pre-made fiducial tags can be downloaded from the `ar_track_alvar` ROS wiki page [here](http://wiki.ros.org/ar_track_alvar). Alternately, a tag with custom ID numbers, border widths, or sizes can be generated by running
+
+    $ rosrun ar_track_alvar createMarker
+
+The size of the tag must then be updated in the launch file of your choice (e.g. `launch/pr2_indiv_no_kinect.launch`) by changing 4.4 in the line shown below to the size of the tag in cm.
+
+    <arg name="marker_size" default="4.4" />
+
+## Logitech F710 Joystick
+This project requires the use of a joystick controller to move the Bebop into an initial position above the TurtleBot. To get the joystick up and running, first install the ROS `joy` package.
+
+    $ sudo apt-get install ros-indigo-joy
+
+To identify your joystick, run
+
+    $ ls /dev/input
+
+Take note of any jsX devices (where X is a number). Next, connect your joystick to the computer and retype the previous command. The new jsX device that appears is your controller.
+
+Now that you've identified the controller, to test that the installation is successful run
+
+    $ sudo chmod a+r /dev/input/jsX
+    $ jstest /dev/input/jsX

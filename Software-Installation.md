@@ -1,4 +1,3 @@
-# Software Installation
 The Bird's Eye View code depends upon a functioning Kobuki TurtleBot 2 with a Hokuyo laser scanner, a Parrot Bebop 2, a portable router, and a Logitech joystick controller. A functioning ROS installation is also needed. The software needed in order for all these parts to work together is specified below, along with installation instructions.
 
 ## ROS

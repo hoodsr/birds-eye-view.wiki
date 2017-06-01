@@ -1,7 +1,7 @@
 The goal of this project is for the TurtleBot and the Bebop to work together autonomously. As a result, the two robots are primarily controlled through code which instructs the TurtleBot to explore and the Bebop to follow the TurtleBot around. This code can be run by typing
 
     $ roslaunch afrl_driver driver.launch
-    $ rosrun ar_tag_tracking controller
+    $ roslaunch bebop_tag_tracking controller.launch
 
 The first line starts the exploration code on the TurtleBot, and the second starts tag following on the Bebop. Note that these commands must be run on the GCS in terminal with an open SSH session to the TurtleBot PC.
 

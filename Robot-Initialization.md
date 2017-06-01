@@ -35,7 +35,7 @@ To initialize the Bebop, first insert a battery and secure it in place. Then, if
 
 after ensuring that the TurtleBot PC is connected to the Bebop's WiFi. This command initializes the joystick controller, the `ar_track_alvar` fiducial tag tracking, and the `bebop_autonomy` package. Alternatively, 
 
-   $ roslaunch bebop_tools bebop_nodelet_iv.launch
-   $ roslaunch bebop_tools joy_teleop.launch
+    $ roslaunch bebop_tools bebop_nodelet_iv.launch
+    $ roslaunch bebop_tools joy_teleop.launch
 
 can be run. If it is not done automatically by the code controlling the drone, you must ensure that flat trim has been called. This can be done by using the joystick controller. To properly initialize ORB-SLAM, after first taking off the robot should fly up a meter and then back down a meter to allow ORB-SLAM to take keyframes. Both robots are now ready to begin exploring the surrounding area.

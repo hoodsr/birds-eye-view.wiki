@@ -41,5 +41,5 @@ A deadman's switch can be set, preventing any velocity commands from being sent 
 
 where jsX is the device ID of the joystick identified previously.
 
-Further details on controlling the TurtleBot can be found in the paper by Adem Coskun or on the ROS TurtleBot wiki [here](http://wiki.ros.org/Robots/TurtleBot#turtlebot.2BAC8-Tutorials.2BAC8-indigo-1.Navigation).
+Further details on controlling the TurtleBot can be found on the ROS TurtleBot wiki [here](http://wiki.ros.org/Robots/TurtleBot#turtlebot.2BAC8-Tutorials.2BAC8-indigo-1.Navigation).
 

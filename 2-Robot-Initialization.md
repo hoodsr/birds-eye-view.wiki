@@ -25,7 +25,7 @@ must be run.
 ## Bebop and TurtleBot
 To initialize the TurtleBot, first power the robot up using the power switch on the bottom right of the robot. Next plug the Hokuyo Ethernet and TurtleBot USB into ports on the TurtleBot laptop. Move the TurtleBot to its starting position. Then from the Ground Control station, which should be connected to the TurtleBot PC through SSH, run the following command:
 
-    $ roslaunch afrl_driver turtlebot-20-hokuyo.launch
+    $ roslaunch afrl_driver turtlebot_20_hokuyo.launch
 
 This will initialize the TurtleBot and the Hokuyo laser.
 
